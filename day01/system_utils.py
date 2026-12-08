@@ -14,5 +14,5 @@ def get_system_details():
     }
 
     print(system_info)
+    return system_info
 
-    
