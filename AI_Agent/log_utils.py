@@ -2,6 +2,7 @@
 from pathlib import Path
 from collections import Counter
 import re
+import subprocess
 
 LEVELS = ("INFO", "WARNING", "ERROR", "CRITICAL")
 
@@ -57,3 +58,7 @@ def analyze_log_file(path):
         "counts": counts,
         "issues": issues
     }
+
+
+def show_docker_container():
+    return subprocess.run(["docker","ps","-a"],capture_output=True,text=True)

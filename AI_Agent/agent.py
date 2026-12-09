@@ -3,7 +3,8 @@ from langchain_ollama import ChatOllama
 from langchain_core.tools import tool
 from langchain.agents import create_agent
 
-from log_utils import analyze_log_file
+from log_utils import analyze_log_file, show_docker_container
+
 
 
 # --------------------------------
@@ -48,11 +49,17 @@ def analyze_logs(path: str) -> dict:
         return {"error": str(e)}
 
 
+@tool
+def get_docker_container():
+    """ This tool internally runs docker command via subprocess a the running and exited container information """
+
+    return show_docker_container()
+
 # --------------------------------
 # 3. Register Tools
 # --------------------------------
 
-tools = [analyze_logs]
+tools = [analyze_logs,get_docker_container]
 
 
 # --------------------------------
@@ -63,6 +70,7 @@ SYSTEM_PROMPT = """
 You are a helpful DevOps Log Analysis Assistant.
 
 Your job is to analyze application and infrastructure logs.
+anayyse the docker container running locally using get_docker_container
 
 Rules:
 
